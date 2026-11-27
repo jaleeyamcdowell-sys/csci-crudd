@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ action }} Book</h2>
+<form method="post">
+  <label>Title <input name="title" value="{{ book.get('title', '') }}" required maxlength="200"></label>
+  <label>Author <input name="author" value="{{ book.get('author', '') }}" required maxlength="120"></label>
+  <label>Year <input name="year" type="number" min="0" max="2100" value="{{ book.get('year', '') }}" required></label>
+  <label>Genre <input name="genre" value="{{ book.get('genre') or '' }}" maxlength="60"></label>
+  <p>
+    <button class="btn" type="submit">{{ action }}</button>
+    <a class="btn gray" href="{{ url_for('index') }}">Cancel</a>
+  </p>
+</form>
+{% endblock %}

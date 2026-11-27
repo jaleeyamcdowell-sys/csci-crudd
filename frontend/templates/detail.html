@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ book.title }}</h2>
+<p><strong>ID:</strong> {{ book.id }}</p>
+<p><strong>Author:</strong> {{ book.author }}</p>
+<p><strong>Year:</strong> {{ book.year }}</p>
+<p><strong>Genre:</strong> {{ book.genre or "—" }}</p>
+<a class="btn gray" href="{{ url_for('index') }}">Back</a>
+<a class="btn" href="{{ url_for('update', book_id=book.id) }}">Edit</a>
+<form class="inline" method="post" action="{{ url_for('delete', book_id=book.id) }}" onsubmit="return confirm('Delete this book?')">
+  <button class="btn danger" type="submit">Delete</button>
+</form>
+{% endblock %}
